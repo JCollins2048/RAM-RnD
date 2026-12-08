@@ -111,7 +111,14 @@ All values are **8-bit** unless otherwise noted.<br>Multi-byte values (**16-bit 
 ## Other Addresses
 ```
 0x00E9E6–0x00E9EA - Party Slots         0x00F2BC - Party Gil (32-bit)
+
+0X00E9E4 - Play Time (Minutes)          0X00E9E5 - Play Time (Hours)
+0x016004 - Play Time (Frames)
 ```
+
+### Notes
+- Instead of the traditional HH:MM:SS.FF (frames) format, this game stores time in HH:MM.FFFF format. The frame counter is also far, far away from the hour and minute counters, which is unusual.
+- The maximum playtime is 99:59. The frame counter continues counting from 0 to 3,599 and rolling over even after reaching this limit, without incrementing the playtime any further.
 
 ## Expected Value Ranges
 ### Character Stats
@@ -133,6 +140,9 @@ Item Type: $0000–$4101                  Item Quantity: $00—$FF
 ### Other Addresses
 ```
 Party Slots: $00—$0B                    Party Gil: $00000000—$05F5E0FF
+
+Play Time (Minutes): $00–$3B            Play Time (Hours): $00–$63
+Play Time (Frames): $0000–$0E0F
 ```
 
 # Reference Values
