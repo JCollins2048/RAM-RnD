@@ -160,7 +160,7 @@ Play Time (Frames): $0000–$0E0F
 
 # Reference Values
 ## Items
-> *Please refer to [Final Fantasy IV Advance (W) - Items Appendix.md](Final%20Fantasy%20IV%20Advance%20(W)%20-%20Items%20Appendix.md)*
+> *Please refer to [Final Fantasy IV Advance - Items Appendix.md](Final%20Fantasy%20IV%20Advance%20-%20Items%20Appendix.md)*
 
 ## Spells
 ```
