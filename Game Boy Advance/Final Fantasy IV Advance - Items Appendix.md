@@ -1,5 +1,5 @@
-# *Final Fantasy IV Advance* (W) - Items Value Appendix
-All of the RAM values observed in *Final Fantasy IV Advance* (Game Boy Advance, World).
+# *Final Fantasy IV Advance* - Items Value Appendix
+All of the RAM values observed in *Final Fantasy IV Advance* (Game Boy Advance).
 
 All values are **16-bit** unless otherwise noted.<br>Values are listed in **human-readable order**. In memory, multi-byte values are stored in **little-endian** format.
 

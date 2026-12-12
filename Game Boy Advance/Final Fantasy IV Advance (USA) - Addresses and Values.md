@@ -1,23 +1,30 @@
-# *Final Fantasy IV Advance* (USA) RAM Addresses
-RAM addresses and values in *Final Fantasy IV Advance* (Game Boy Advance, USA).
-
-Addresses are WRAM offsets. Corresponding Game Boy Advance EWRAM addresses can be obtained by adding `$01FF8000` to the listed value.
+# *Final Fantasy IV Advance* RAM Addresses
+RAM addresses and values in *Final Fantasy IV Advance* (Game Boy Advance).
 
 All values are **8-bit** unless otherwise noted.<br>Multi-byte values (**16-bit or higher**) are stored in **little-endian** format: least significant byte first, most significant byte last.
 
+Addresses are offsets within the Game Boy Advance's EWRAM region, as presented by *RetroArch's VBA-M* core. Native GBA memory addresses can be obtained by adding `$02000000` to the listed value.
+
+**Regional differences:** All listed addresses are for the **USA release**. To get the corresponding addresses for other regions:
+- **Japan (Rev 0):** +`$10`
+- **Japan (Rev 1):** -`$698`
+- **Europe:** -`$980`
+
+Exceptions to these offsets are noted in their respective sections.
+
 ## Character Stats (`0x48` Bytes Each)
 ```
-0x00E9F8 - Cecil                0x00EA40 - Kain                 0x00EA88 - Rosa
-0x00EAD0 - Rydia                0x00EB18 - Cid                  0x00EB60 - Tellah
-0x00EBA8 - Edward               0x00EBF0 - Yang                 0x00EC38 - Palom
-0x00EC80 - Porom                0x00ECC8 - Edge                 0x00ED10 - FuSoYa
+0x0069F8 - Cecil                0x006A40 - Kain                 0x006A88 - Rosa
+0x006AD0 - Rydia                0x006B18 - Cid                  0x006B60 - Tellah
+0x006BA8 - Edward               0x006BF0 - Yang                 0x006C38 - Palom
+0x006C80 - Porom                0x006CC8 - Edge                 0x006D10 - FuSoYa
 ```
 
 ### Byte Layout
 #### Vitals
 ```
-+0x00 - Current HP (16-Bit)             +0x02 - Maximum HP (16-Bit)
-+0x04 - Current MP (16-Bit)             +0x06 - Maximum MP (16-Bit)
++0x00 - Current HP (16-bit)             +0x02 - Maximum HP (16-bit)
++0x04 - Current MP (16-bit)             +0x06 - Maximum MP (16-bit)
 ```
 
 #### Identity
@@ -49,7 +56,7 @@ All values are **8-bit** unless otherwise noted.<br>Multi-byte values (**16-bit 
 +0x24 - Right Hand Item (16-bit)        +0x26 - Right Hand Quantity
 +0x28 - Left Hand Item (16-bit)         +0x2A - Left Hand Quantity
 +0x2C - Head Item (16-bit)
-+0x2E - Body Item (16-Bit)
++0x2E - Body Item (16-bit)
 +0x30 - Arms Item (16-bit)
 ```
 
@@ -59,25 +66,26 @@ All values are **8-bit** unless otherwise noted.<br>Multi-byte values (**16-bit 
 ```
 
 ### Notes
-- For ability attributes, the "displayed" value update to the "actual" values after a screen transition or when changing equipment. They don't matter otherwise.
+- As far as I can tell, +`0x43–0x47` are unused spacer values, always set to `$00`.
+- For ability attributes, the "displayed" values update to the "actual" values after a screen transition or when changing equipment. They don't matter otherwise.
 - Unlike in the Super Famicom version, Right / Left Hand Quantity only works with Arrows.
 
 ## Spell Lists (`0x18` bytes each)
 ### White Magic
 ```
-0x00EDC4 - Paladin              0x00EDDC - White Mage (Rosa)    0x00EDF4 - Summoner (Young)
-0x00EE0C - Sage                 0x00EE24 - White Mage (Porom)   0x00EE3C - Lunarian
+0x006DC4 - Paladin              0x006DDC - White Mage (Rosa)    0x006DF4 - Summoner (Young)
+0x006E0C - Sage                 0x006E24 - White Mage (Porom)   0x006E3C - Lunarian
 ```
 
 ### Black Magic
 ```
-0x00EE54 - Summoner             0x00EE6C - Sage                 0x00EE84 - Black Mage
-0x00EE9C - Lunarian
+0x006E54 - Summoner             0x006E6C - Sage                 0x006E84 - Black Mage
+0x006E9C - Lunarian
 ```
 
 ### Other Magic
 ```
-0x00EEB4 - Summons (Summoner)   0x00EECC - Ninjitsu (Ninja)
+0x006EB4 - Summons (Summoner)   0x006ECC - Ninjitsu (Ninja)
 ```
 
 ### Notes
@@ -86,18 +94,18 @@ All values are **8-bit** unless otherwise noted.<br>Multi-byte values (**16-bit 
 ## Inventory (`0x04` bytes each)
 ### Party Inventory
 ```
-0x00EEE4 - Item Slot 1          0x00EEE8 - Item Slot 2        0x00EEEC - Item Slot 3
-0x00EEF0 - Item Slot 4          0x00EEF4 - Item Slot 5        0x00EEF8 - Item Slot 6
+0x006EE4 - Item Slot 1          0x006EE8 - Item Slot 2        0x006EEC - Item Slot 3
+0x006EF0 - Item Slot 4          0x006EF4 - Item Slot 5        0x006EF8 - Item Slot 6
 …
-0x00EF98 - Item Slot 46         0x00EF9C - Item Slot 47       0x00EFA0 - Item Slot 48
+0x006F98 - Item Slot 46         0x006F9C - Item Slot 47       0x006FA0 - Item Slot 48
 ```
 
 ### Fat Chocobo Inventory
 ```
-0x00EFA4 - Item Slot 1          0x00EFA8 - Item Slot 2        0x00EFAC - Item Slot 3
-0x00EFB0 - Item Slot 4          0x00EFB4 - Item Slot 5        0x00EFB8 - Item Slot 6
+0x006FA4 - Item Slot 1          0x006FA8 - Item Slot 2        0x006FAC - Item Slot 3
+0x006FB0 - Item Slot 4          0x006FB4 - Item Slot 5        0x006FB8 - Item Slot 6
 …
-0x00F190 - Item Slot 124        0x00F194 - Item Slot 125      0x00F198 - Item Slot 126
+0x007190 - Item Slot 124        0x007194 - Item Slot 125      0x007198 - Item Slot 126
 ```
 
 ### Byte Layout
@@ -110,36 +118,41 @@ All values are **8-bit** unless otherwise noted.<br>Multi-byte values (**16-bit 
 
 ## Other Addresses
 ```
-0x00E9E6–0x00E9EA - Party Slots         0x00F2BC - Party Gil (32-bit)
+0x0069E6–0x0069EA - Party Slots         0x0072BC - Party Gil (32-bit)
 
-0X00E9E4 - Play Time (Minutes)          0X00E9E5 - Play Time (Hours)
-0x016004 - Play Time (Frames)
+0x0069E4 - Play Time (Minutes)          0x0069E5 - Play Time (Hours)
+0x00E004 - Play Time (Frames, 16-bit)
 ```
 
 ### Notes
 - Instead of the traditional HH:MM:SS.FF (frames) format, this game stores time in HH:MM.FFFF format. The frame counter is also far, far away from the hour and minute counters, which is unusual.
 - The maximum playtime is 99:59. The frame counter continues counting from 0 to 3,599 and rolling over even after reaching this limit, without incrementing the playtime any further.
+- The **Play Time (Frames)** counter does not consistently follow the regional address offsets. Its addresses are as follows:
+    - **Japan (Rev 0):** `0x00E014`
+    - **Japan (Rev 1):** `0x00D970` (4 bytes higher than expected)
+    - **USA:** `0x00E004`
+    - **Europe:** `0x00D688` (4 bytes higher than expected)
 
 ## Expected Value Ranges
 ### Character Stats
 ```
 HP (Both): $0000–$270F                  MP (Both): $0000–$270F
-Job: $00–$0B                            Level: $01–$63
+Job: $00–$0D                            Level: $01–$63
 
 Ability Attributes: $00–$63             Combat Stats: $00–$FF
 Equipment: $0000–$4401
 
-Experience: $00000000–$0098967f
+Experience: $00000000–$0098967F
 ```
 
 ### Inventory
 ```
-Item Type: $0000–$4101                  Item Quantity: $00—$FF
+Item Type: $0000–$4101                  Item Quantity: $00–$FF
 ```
 
 ### Other Addresses
 ```
-Party Slots: $00—$0B                    Party Gil: $00000000—$05F5E0FF
+Party Slots: $00–$0B                    Party Gil: $00000000–$05F5E0FF
 
 Play Time (Minutes): $00–$3B            Play Time (Hours): $00–$63
 Play Time (Frames): $0000–$0E0F
@@ -220,7 +233,7 @@ $0E - Golbez
 #### Spells
 - Any spell-casting Job can use any of these spells if hacked in.
 - Both "Comet" (`0x40`) and "Pyro" (`0x41`) have the description "Dummy [Spell]". This is normally impossible to see, as Twincast casts either randomly.
-- Entries `0x46` through `0xAD` contain various text strings relating to special skills, Summon abilities, and enemy attacks. However, that's all they are — text strings.
+- Entries `0x48` through `0xAD` contain various text strings relating to special skills, Summon abilities, and enemy attacks. However, that's all they are — text strings.
 - Everything from `0xAE` onward is just bits of in-game text.
 
 #### Jobs
